@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Positivus - Digital Marketing Agency</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #ffffff;
+            color: #191A23;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .app-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            padding: 20px 0;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #191A23;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #191A23;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #B9FF66;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid #191A23;
+            background: transparent;
+            color: #191A23;
+        }
+        
+        .btn:hover {
+            background: #191A23;
+            color: #ffffff;
+        }
+        
+        .btn-primary {
+            background: #B9FF66;
+            border-color: #B9FF66;
+            color: #191A23;
+        }
+        
+        .btn-primary:hover {
+            background: #a8eb55;
+            border-color: #a8eb55;
+            color: #191A23;
+        }
+        
+        .btn-dark {
+            background: #191A23;
+            border-color: #191A23;
+            color: #ffffff;
+        }
+        
+        .btn-dark:hover {
+            background: #2d2e3a;
+            border-color: #2d2e3a;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 0 80px;
+        }
+        
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 30px;
+            color: #191A23;
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            color: #191A23;
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+        }
+        
+        /* Brands Section */
+        .brands {
+            padding: 40px 0 60px;
+        }
+        
+        .brands-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .brand-logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #191A23;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .brand-logo:hover {
+            opacity: 1;
+        }
+        
+        .brand-logo svg {
+            width: 28px;
+            height: 28px;
+        }
+        
+        /* Section Title */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .section-title {
+            background: #B9FF66;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 36px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .section-description {
+            font-size: 16px;
+            color: #191A23;
+            max-width: 550px;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .service-card {
+            border-radius: 40px;
+            padding: 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            min-height: 280px;
+            border: 1px solid #191A23;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card-light {
+            background: #F3F3F3;
+        }
+        
+        .service-card-green {
+            background: #B9FF66;
+        }
+        
+        .service-card-dark {
+            background: #191A23;
+        }
+        
+        .service-card-dark .service-title,
+        .service-card-dark .service-link {
+            color: #ffffff;
+        }
+        
+        .service-card-dark .service-link-icon {
+            background: #ffffff;
+        }
+        
+        .service-card-dark .service-link-icon svg {
+            stroke: #191A23;
+        }
+        
+        .service-content {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+        
+        .service-title {
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .service-title span {
+            background: #B9FF66;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline;
+        }
+        
+        .service-card-green .service-title span,
+        .service-card-dark .service-title span {
+            background: #b9ff66;
+        }
+        
+        .service-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #231919;
+            font-size: 18px;
+            font-weight: 500;
+            transition: gap 0.3s ease;
+        }
+        
+        .service-link:hover {
+            gap: 18px;
+        }
+        
+        .service-link-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #B9FF66;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card-green .service-link-icon {
+            background: #191A23;
+        }
+        
+        .service-card-green .service-link-icon svg {
+            stroke: #B9FF66;
+        }
+        
+        .service-link:hover .service-link-icon {
+            transform: translateX(5px);
+        }
+        
+        .service-link-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: #19231b;
+        }
+        
+        .service-image {
+            width: 180px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+        }
+        
+        .service-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+           
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 60px 0;
+        }
+        
+        .cta-box {
+            background: #F3F3F3;
+            border-radius: 40px;
+            padding: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-content {
+            max-width: 500px;
+        }
+        
+        .cta-content h2 {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+        
+        .cta-image {
+            position: relative;
+        }
+        
+        .cta-image img {
+            max-width: 350px;
+            height: auto;
+        }
+        
+        /* Case Studies Section */
+        .case-studies {
+            padding: 80px 0;
+        }
+        
+        .case-studies-box {
+            background: #191A23;
+            border-radius: 40px;
+            padding: 60px;
+        }
+        
+        .case-studies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .case-study-card {
+            color: #ffffff;
+            padding-right: 30px;
+            border-right: 1px solid #ffffff;
+            transition: all 0.3s ease;
+        }
+        
+        .case-study-card:last-child {
+            border-right: none;
+        }
+        
+        .case-study-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .case-study-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #B9FF66;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: gap 0.3s ease;
+        }
+        
+        .case-study-link:hover {
+            gap: 15px;
+        }
+        
+        .case-study-link svg {
+            width: 20px;
+            height: 20px;
+            stroke: #B9FF66;
+            transition: transform 0.3s ease;
+        }
+        
+        .case-study-link:hover svg {
+            transform: translateX(5px);
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 80px 0;
+        }
+        
+        .process-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .process-item {
+            background: #F3F3F3;
+            border-radius: 40px;
+            padding: 35px 50px;
+            border: 1px solid #191A23;
+            transition: all 0.3s ease;
+        }
+        
+        .process-item:hover {
+            background: #B9FF66;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .process-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .process-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .process-number {
+            font-size: 50px;
+            font-weight: 600;
+            color: #191A23;
+        }
+        
+        .process-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #191A23;
+        }
+        
+        .process-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #191A23;
+            background: #F3F3F3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 400;
+            color: #191A23;
+            transition: all 0.3s ease;
+        }
+        
+        .process-item:hover .process-toggle {
+            background: #B9FF66;
+        }
+        
+        .process-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .process-item details[open] .process-content {
+            max-height: 200px;
+            padding-top: 25px;
+        }
+        
+        .process-item details[open] .process-toggle {
+            transform: rotate(45deg);
+        }
+        
+        .process-item details summary {
+            list-style: none;
+        }
+        
+        .process-item details summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .process-description {
+            padding-top: 25px;
+            border-top: 1px solid #191A23;
+            margin-top: 25px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        /* Team Section */
+        .team {
+            padding: 80px 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .team-card {
+            border: 1px solid #191A23;
+            border-radius: 40px;
+            padding: 35px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .team-header {
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #191A23;
+        }
+        
+        .team-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .team-card:hover .team-photo {
+            transform: scale(1.05);
+        }
+        
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .team-info {
+            flex: 1;
+        }
+        
+        .team-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .team-role {
+            font-size: 14px;
+            color: #191A23;
+        }
+        
+        .team-social {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+        }
+        
+        .team-social a {
+            width: 36px;
+            height: 36px;
+            background: #191A23;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            background: #B9FF66;
+        }
+        
+        .team-social svg {
+            width: 18px;
+            height: 18px;
+            fill: #B9FF66;
+            transition: fill 0.3s ease;
+        }
+        
+        .team-social a:hover svg {
+            fill: #191A23;
+        }
+        
+        .team-bio {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #191A23;
+        }
+        
+        .team-more {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+        }
+        
+        .testimonials-box {
+            background: #191A23;
+            border-radius: 40px;
+            padding: 60px;
+        }
+        
+        .testimonials-slider {
+            display: flex;
+            gap: 40px;
+            overflow: hidden;
+        }
+        
+        .testimonial-card {
+            flex: 0 0 calc(33.333% - 27px);
+            min-width: 300px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .testimonial-bubble {
+            border: 1px solid #B9FF66;
+            border-radius: 40px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .testimonial-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50px;
+            width: 30px;
+            height: 30px;
+            background: #191A23;
+            border-right: 1px solid #B9FF66;
+            border-bottom: 1px solid #B9FF66;
+            transform: rotate(45deg);
+        }
+        
+        .testimonial-text {
+            color: #ffffff;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-left: 50px;
+        }
+        
+        .testimonial-author-name {
+            color: #B9FF66;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .testimonial-author-role {
+            color: #ffffff;
+            font-size: 14px;
+        }
+        
+        .testimonials-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .testimonial-dot.active,
+        .testimonial-dot:hover {
+            background: #B9FF66;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-box {
+            background: #F3F3F3;
+            border-radius: 40px;
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .form-options {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .form-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .form-option input {
+            width: 20px;
+            height: 20px;
+            accent-color: #B9FF66;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            padding: 16px 20px;
+            border: 1px solid #191A23;
+            border-radius: 14px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #ffffff;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #B9FF66;
+            box-shadow: 0 0 0 3px rgba(185, 255, 102, 0.3);
+        }
+        
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        
+        .contact-image {
+            display: flex;
+            justify-content: right;
+            align-items: center;
+        }
+        
+        .contact-image img {
+            max-width: 300%;
+            height: auto;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #191A23;
+            border-radius: 40px 40px 0 0;
+            padding: 50px 0 30px;
+            margin-top: 40px;
+        }
+        
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-nav {
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-nav a {
+            color: #ffffff;
+            text-decoration: underline;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-nav a:hover {
+            color: #B9FF66;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            background: #B9FF66;
+        }
+        
+        .footer-social svg {
+            width: 18px;
+            height: 18px;
+            fill: #191A23;
+        }
+        
+        .footer-middle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px 0;
+            border-top: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+        }
+        
+        .footer-contact h3 {
+            background: #B9FF66;
+            color: #191A23;
+            padding: 4px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-contact p {
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .footer-subscribe {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            gap: 15px;
+            background: #292A32;
+            padding: 10px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .subscribe-form input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid #ffffff;
+            border-radius: 10px;
+            background: transparent;
+            color: #ffffff;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .subscribe-form input::placeholder {
+            color: #888;
+        }
+        
+        .subscribe-form input:focus {
+            outline: none;
+            border-color: #B9FF66;
+        }
+        
+        .subscribe-form button {
+            padding: 14px 28px;
+            background: #B9FF66;
+            border: none;
+            border-radius: 10px;
+            color: #191A23;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .subscribe-form button:hover {
+            background: #a8eb55;
+        } 
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-bottom p {
+            color: #ffffff;
+            font-size: 14px;
+        }
+        
+        .footer-bottom a {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-study-card {
+                border-right: none;
+                border-bottom: 1px solid #ffffff;
+                padding-right: 0;
+                padding-bottom: 30px;
+            }
+            
+            .case-study-card:last-child {
+                border-bottom: none;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-image {
+                order: -1;
+            }
+            
+            .footer-middle {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-subscribe {
+                justify-content: flex-start;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .service-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 30px;
+                padding: 30px;
+            }
+            
+            .cta-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 30px;
+            }
+            
+            .process-left {
+                gap: 15px;
+            }
+            
+            .process-number {
+                font-size: 36px;
+            }
+            
+            .process-title {
+                font-size: 20px;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-slider {
+                flex-direction: column;
+            }
+            
+            .testimonial-card {
+                flex: 1;
+            }
+            
+            .footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .footer-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .brands-inner {
+                justify-content: center;
+            }
+            
+            .subscribe-form {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .cta-content h2 {
+                font-size: 24px;
+            }
+            
+            .process-item {
+                padding: 25px;
+            }
+            
+            .process-header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper"><!-- Header -->
+   <header class="header">
+    <div class="container">
+     <div class="header-inner"><a href="#" class="logo">
+       <svg class="logo-icon" viewbox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="14" fill="#191A23" /> <path d="M10 15 L15 10 L20 15 L15 20 Z" fill="#B9FF66" />
+       </svg> Positivus </a>
+      <nav class="nav"><a href="#about" class="nav-link">About us</a> <a href="#services" class="nav-link">Services</a> <a href="#cases" class="nav-link">Use Cases</a> <a href="#pricing" class="nav-link">Pricing</a> <a href="#blog" class="nav-link">Blog</a> <a href="#contact" class="btn">Request a quote</a>
+      </nav>
+     </div>
+    </div>
+   </header><!-- Hero Section -->
+   <section class="hero">
+    <div class="container">
+     <div class="hero-inner">
+      <div class="hero-content">
+       <h1 id="hero-heading">Navigating the digital landscape for success</h1>
+       <p>Our digital marketing agency helps businesses grow and succeed online through a range of services including SEO, PPC, social media marketing, and content creation.</p><a href="#contact" class="btn btn-dark" id="hero-button">Book a consultation</a>
+      </div>
+      <div class="hero-image"><image src="images/speaker.png" alt="Digital marketing illustration" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #B9FF66 0%, #191A23 100%)'; this.style.width='100%'; this.style.height='350px'; this.style.borderRadius='20px'; this.alt='Hero illustration';">
+      </div>
+     </div>
+    </div>
+   </section><!-- Brands Section -->
+   <section class="brands">
+    <div class="container">
+     <div class="brands-inner">
+      <div class="brand-logo">
+       <svg viewbox="0 0 28 28" fill="currentColor"><path d="M14 2L2 8l12 6 12-6-12-6zM2 14l12 6 12-6M2 20l12 6 12-6" />
+       </svg> Amazon
+      </div>
+      <div class="brand-logo">
+       <svg viewbox="0 0 28 28" fill="currentColor"><circle cx="14" cy="14" r="12" />
+       </svg> Dribbble
+      </div>
+      <div class="brand-logo">
+       <svg viewbox="0 0 28 28" fill="currentColor"><rect x="4" y="4" width="20" height="20" rx="4" />
+       </svg> HubSpot
+      </div>
+      <div class="brand-logo">
+       <svg viewbox="0 0 28 28" fill="currentColor"><rect x="2" y="6" width="24" height="16" rx="2" />
+       </svg> Notion
+      </div>
+      <div class="brand-logo">
+       <svg viewbox="0 0 28 28" fill="currentColor"><path d="M4 8h20v12H4z" />
+       </svg> Netflix
+      </div>
+      <div class="brand-logo">
+       <svg viewbox="0 0 28 28" fill="currentColor"><circle cx="10" cy="14" r="6" /> <circle cx="18" cy="14" r="6" />
+       </svg> Zoom
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section class="services" id="services">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Services</h2>
+      <p class="section-description">At our digital marketing agency, we offer a range of services to help businesses grow and succeed online. These services include:</p>
+     </div>
+     <div class="services-grid"><!-- Service 1 -->
+      <div class="service-card service-card-light">
+       <div class="service-content">
+        <h3 class="service-title"><span>Search engine</span><br><span>optimization</span></h3><a href="#" class="service-link"> <span class="service-link-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg></span> Learn more </a>
+       </div>
+       <div class="service-image"><img src="images/search-engine-optimization .png" alt="SEO illustration" loading="lazy" onerror="this.style.background='#B9FF66'; this.style.width='150px'; this.style.height='120px'; this.style.borderRadius='15px';">
+       </div>
+      </div><!-- Service 2 -->
+      <div class="service-card service-card-green">
+       <div class="service-content">
+        <h3 class="service-title"><span>Pay-per-click</span><br><span>advertising</span></h3><a href="#" class="service-link"> <span class="service-link-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg></span> Learn more </a>
+       </div>
+       <div class="service-image"><img src="images/pay-per-click-advertisig.png" alt="PPC illustration" loading="lazy" onerror="this.style.background='#ffffff'; this.style.width='150px'; this.style.height='120px'; this.style.borderRadius='15px';">
+       </div>
+      </div><!-- Service 3 -->
+      <div class="service-card service-card-dark">
+       <div class="service-content">
+        <h3 class="service-title"><span>Social Media</span><br><span>Marketing</span></h3><a href="#" class="service-link"> <span class="service-link-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg></span> Learn more </a>
+       </div>
+       <div class="service-image"><img src="images/social-media-marketing.png" alt="Social media illustration" loading="lazy" onerror="this.style.background='#B9FF66'; this.style.width='150px'; this.style.height='120px'; this.style.borderRadius='15px';">
+       </div>
+      </div><!-- Service 4 -->
+      <div class="service-card service-card-light">
+       <div class="service-content">
+        <h3 class="service-title"><span>Email</span><br><span>Marketing</span></h3><a href="#" class="service-link"> <span class="service-link-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg></span> Learn more </a>
+       </div>
+       <div class="service-image"><img src="images/email-marketing.png" alt="Email marketing illustration" loading="lazy" onerror="this.style.background='#B9FF66'; this.style.width='150px'; this.style.height='120px'; this.style.borderRadius='15px';">
+       </div>
+      </div><!-- Service 5 -->
+      <div class="service-card service-card-green">
+       <div class="service-content">
+        <h3 class="service-title"><span>Content</span><br><span>Creation</span></h3><a href="#" class="service-link"> <span class="service-link-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg></span> Learn more </a>
+       </div>
+       <div class="service-image"><img src="images/content-creation.png" alt="Content creation illustration" loading="lazy" onerror="this.style.background='#ffffff'; this.style.width='150px'; this.style.height='120px'; this.style.borderRadius='15px';">
+       </div>
+      </div><!-- Service 6 -->
+      <div class="service-card service-card-dark">
+       <div class="service-content">
+        <h3 class="service-title"><span>Analytics and</span><br><span>Tracking</span></h3><a href="#" class="service-link"> <span class="service-link-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg></span> Learn more </a>
+       </div>
+       <div class="service-image"><img src="images/Analytics.png" alt="Analytics illustration" loading="lazy" onerror="this.style.background='#B9FF66'; this.style.width='150px'; this.style.height='120px'; this.style.borderRadius='15px';">
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section class="cta">
+    <div class="container">
+     <div class="cta-box">
+      <div class="cta-content">
+       <h2 id="cta-heading">Let's make things happen</h2>
+       <p>Contact us today to learn more about how our digital marketing services can help your business grow and succeed online.</p><a href="#contact" class="btn btn-dark">Get your free proposal</a>
+      </div>
+      <div class="cta-image"><img src="images/let's-make-things-happen.png" alt="CTA illustration" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #191A23 0%, #B9FF66 100%)'; this.style.width='300px'; this.style.height='250px'; this.style.borderRadius='20px';">
+      </div>
+     </div>
+    </div>
+   </section><!-- Case Studies Section -->
+   <section class="case-studies" id="cases">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Case Studies</h2>
+      <p class="section-description">Explore Real-Life Examples of Our Proven Digital Marketing Success through Our Case Studies</p>
+     </div>
+     <div class="case-studies-box">
+      <div class="case-studies-grid">
+       <div class="case-study-card">
+        <p>For a local restaurant, we implemented a targeted PPC campaign that resulted in a 50% increase in website traffic and a 25% increase in sales.</p><a href="#" class="case-study-link"> Learn more 
+         <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+         </svg></a>
+       </div>
+       <div class="case-study-card">
+        <p>For a B2B software company, we developed an SEO strategy that resulted in a first page ranking for key industry terms and a 200% increase in organic traffic.</p><a href="#" class="case-study-link"> Learn more 
+         <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+         </svg></a>
+       </div>
+       <div class="case-study-card">
+        <p>For a national retail chain, we created a social media campaign that increased followers by 300% and generated a 20% increase in online sales.</p><a href="#" class="case-study-link"> Learn more 
+         <svg viewbox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Process Section -->
+   <section class="process">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Our Working Process</h2>
+      <p class="section-description">Step-by-Step Guide to Achieving Your Business Goals</p>
+     </div>
+     <div class="process-list">
+      <div class="process-item">
+       <details><summary class="process-header">
+         <div class="process-left"><span class="process-number">01</span>
+          <h3 class="process-title">Consultation</h3>
+         </div><span class="process-toggle">+</span> </summary>
+        <div class="process-description">
+         During the initial consultation, we will discuss your business goals and objectives, target audience, and current marketing efforts. This will allow us to understand your needs and tailor our services to best fit your requirements.
+        </div>
+       </details>
+      </div>
+      <div class="process-item">
+       <details><summary class="process-header">
+         <div class="process-left"><span class="process-number">02</span>
+          <h3 class="process-title">Research and Strategy Development</h3>
+         </div><span class="process-toggle">+</span> </summary>
+        <div class="process-description">
+         We conduct thorough research on your industry, competitors, and target audience to develop a comprehensive digital marketing strategy tailored to your specific needs and goals.
+        </div>
+       </details>
+      </div>
+      <div class="process-item">
+       <details><summary class="process-header">
+         <div class="process-left"><span class="process-number">03</span>
+          <h3 class="process-title">Implementation</h3>
+         </div><span class="process-toggle">+</span> </summary>
+        <div class="process-description">
+         Our team of experts will implement the agreed-upon strategy, utilizing the latest tools and techniques to ensure maximum effectiveness and ROI for your marketing campaigns.
+        </div>
+       </details>
+      </div>
+      <div class="process-item">
+       <details><summary class="process-header">
+         <div class="process-left"><span class="process-number">04</span>
+          <h3 class="process-title">Monitoring and Optimization</h3>
+         </div><span class="process-toggle">+</span> </summary>
+        <div class="process-description">
+         We continuously monitor the performance of your campaigns and make data-driven optimizations to improve results and maximize your return on investment.
+        </div>
+       </details>
+      </div>
+      <div class="process-item">
+       <details><summary class="process-header">
+         <div class="process-left"><span class="process-number">05</span>
+          <h3 class="process-title">Reporting and Communication</h3>
+         </div><span class="process-toggle">+</span> </summary>
+        <div class="process-description">
+         We provide regular reports and maintain open communication to keep you informed about your campaign's performance and any adjustments being made.
+        </div>
+       </details>
+      </div>
+      <div class="process-item">
+       <details><summary class="process-header">
+         <div class="process-left"><span class="process-number">06</span>
+          <h3 class="process-title">Continual Improvement</h3>
+         </div><span class="process-toggle">+</span> </summary>
+        <div class="process-description">
+         Digital marketing is an ongoing process. We continually refine and improve our strategies based on performance data and market changes to ensure sustained success.
+        </div>
+       </details>
+      </div>
+     </div>
+    </div>
+   </section><!-- Team Section -->
+   <section class="team">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Team</h2>
+      <p class="section-description">Meet the skilled and experienced team behind our successful digital marketing strategies</p>
+     </div>
+     <div class="team-grid">
+      <div class="team-card">
+       <div class="team-social"><a href="#" aria-label="LinkedIn">
+         <svg viewbox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
+         </svg></a>
+       </div>
+       <div class="team-header">
+        <div class="team-photo"><img src="images/jhon-smit.png" alt="John Smith" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #B9FF66 0%, #191A23 100%)';">
+        </div>
+        <div class="team-info">
+         <h3 class="team-name">John Smith</h3>
+         <p class="team-role">CEO and Founder</p>
+        </div>
+       </div>
+       <p class="team-bio">10+ years of experience in digital marketing. Expertise in SEO, PPC, and content strategy</p>
+      </div>
+      <div class="team-card">
+       <div class="team-social"><a href="#" aria-label="LinkedIn">
+         <svg viewbox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
+         </svg></a>
+       </div>
+       <div class="team-header">
+        <div class="team-photo"><img src="images/jane-doe.png" alt="Jane Doe" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #191A23 0%, #B9FF66 100%)';">
+        </div>
+        <div class="team-info">
+         <h3 class="team-name">Jane Doe</h3>
+         <p class="team-role">Director of Operations</p>
+        </div>
+       </div>
+       <p class="team-bio">7+ years of experience in project management and team leadership. Strong organizational and communication skills</p>
+      </div>
+      <div class="team-card">
+       <div class="team-social"><a href="#" aria-label="LinkedIn">
+         <svg viewbox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
+         </svg></a>
+       </div>
+       <div class="team-header">
+        <div class="team-photo"><img src="images/micheal-brown.png" alt="Michael Brown" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #B9FF66 0%, #191A23 100%)';">
+        </div>
+        <div class="team-info">
+         <h3 class="team-name">Michael Brown</h3>
+         <p class="team-role">Senior SEO Specialist</p>
+        </div>
+       </div>
+       <p class="team-bio">5+ years of experience in SEO and content creation. Proficient in keyword research and on-page optimization</p>
+      </div>
+      <div class="team-card">
+       <div class="team-social"><a href="#" aria-label="LinkedIn">
+         <svg viewbox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
+         </svg></a>
+       </div>
+       <div class="team-header">
+        <div class="team-photo"><img src="images/emily-jhonesn.png" alt="Emily Johnson" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #191A23 0%, #B9FF66 100%)';">
+        </div>
+        <div class="team-info">
+         <h3 class="team-name">Emily Johnson</h3>
+         <p class="team-role">PPC Manager</p>
+        </div>
+       </div>
+       <p class="team-bio">3+ years of experience in paid search advertising. Skilled in campaign management and performance analysis</p>
+      </div>
+      <div class="team-card">
+       <div class="team-social"><a href="#" aria-label="LinkedIn">
+         <svg viewbox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
+         </svg></a>
+       </div>
+       <div class="team-header">
+        <div class="team-photo"><img src="images/brain-williams.png" alt="Brian Williams" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #B9FF66 0%, #191A23 100%)';">
+        </div>
+        <div class="team-info">
+         <h3 class="team-name">Brian Williams</h3>
+         <p class="team-role">Social Media Manager</p>
+        </div>
+       </div>
+       <p class="team-bio">4+ years of experience in social media marketing. Proficient in creating and scheduling content</p>
+      </div>
+      <div class="team-card">
+       <div class="team-social"><a href="#" aria-label="LinkedIn">
+         <svg viewbox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
+         </svg></a>
+       </div>
+       <div class="team-header">
+        <div class="team-photo"><img src="images/sara-khan.PNG" alt="Sarah Kim" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #191A23 0%, #B9FF66 100%)';">
+        </div>
+        <div class="team-info">
+         <h3 class="team-name">Sarah Kim</h3>
+         <p class="team-role">Content Creator</p>
+        </div>
+       </div>lder.png
+       <p class="team-bio">2+ years of experience in writing and editing. Skilled in creating engaging and SEO-friendly content</p>
+      </div>
+     </div>
+     <div class="team-more"><a href="#" class="btn btn-dark">See all team</a>
+     </div>
+    </div>
+   </section><!-- Testimonials Section -->
+   <section class="testimonials">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Testimonials</h2>
+      <p class="section-description">Hear from Our Satisfied Clients: Read Our Testimonials to Learn More about Our Digital Marketing Services</p>
+     </div>
+     <div class="testimonials-box">
+      <div class="testimonials-slider">
+       <div class="testimonial-card">
+        <div class="testimonial-bubble">
+         <p class="testimonial-text">"We have been working with Positivus for the past year and have seen a significant increase in website traffic and leads as a result of their efforts. The team is professional, responsive, and truly cares about the success of our business. We highly recommend Positivus to any company looking to grow their online presence."</p>
+        </div>
+        <div class="testimonial-author">
+         <div>
+          <p class="testimonial-author-name">John Smith</p>
+          <p class="testimonial-author-role">Marketing Director at XYZ Corp</p>
+         </div>
+        </div>
+       </div>
+       <div class="testimonial-card">
+        <div class="testimonial-bubble">
+         <p class="testimonial-text">"The team at Positivus has been instrumental in helping us develop and execute a comprehensive digital marketing strategy. Their expertise in SEO and PPC has helped us achieve top rankings for key industry terms and significantly increase our online visibility."</p>
+        </div>
+        <div class="testimonial-author">
+         <div>
+          <p class="testimonial-author-name">Jane Doe</p>
+          <p class="testimonial-author-role">CEO at ABC Company</p>
+         </div>
+        </div>
+       </div>
+       <div class="testimonial-card">
+        <div class="testimonial-bubble">
+         <p class="testimonial-text">"Positivus has exceeded our expectations in every way. Their social media marketing campaigns have helped us build a strong following and increase engagement across all platforms. We couldn't be happier with the results and look forward to continued partnership."</p>
+        </div>
+        <div class="testimonial-author">
+         <div>
+          <p class="testimonial-author-name">Michael Brown</p>
+          <p class="testimonial-author-role">Founder at StartUp Inc</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="testimonials-dots"><button class="testimonial-dot active" aria-label="Slide 1"></button> <button class="testimonial-dot" aria-label="Slide 2"></button> <button class="testimonial-dot" aria-label="Slide 3"></button> <button class="testimonial-dot" aria-label="Slide 4"></button> <button class="testimonial-dot" aria-label="Slide 5"></button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section class="contact" id="contact">
+    <div class="container">
+     <div class="section-header">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-description">Connect with Us: Let's Discuss Your Digital Marketing Needs</p>
+     </div>
+     <div class="contact-box">
+      <form class="contact-form" onsubmit="event.preventDefault(); return false;">
+       <div class="form-options"><label class="form-option"> <input type="radio" name="contact-type" value="say-hi" checked> Say Hi </label> <label class="form-option"> <input type="radio" name="contact-type" value="get-quote"> Get a Quote </label>
+       </div>
+       <div class="form-group"><label for="name">Name</label> <input type="text" id="name" name="name" placeholder="Name">
+       </div>
+       <div class="form-group"><label for="email">Email*</label> <input type="email" id="email" name="email" placeholder="Email" required>
+       </div>
+       <div class="form-group"><label for="message">Message*</label> <textarea id="message" name="message" placeholder="Message" required></textarea>
+       </div><button type="submit" class="btn btn-dark" style="width: 100%;">Send Message</button>
+      </form>
+      <div class="contact-image"><img src="images/laast.png" alt="Contact illustration" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #191A23 0%, #B9FF66 100%)'; this.style.width='100%'; this.style.maxWidth='400px'; this.style.height='500px'; this.style.borderRadius='90px';">
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="footer">
+    <div class="container">
+     <div class="footer-inner">
+      <div class="footer-top"><a href="#" class="footer-logo">
+        <svg width="30" height="30" viewbox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="14" fill="#ffffff" /> <path d="M10 15 L15 10 L20 15 L15 20 Z" fill="#191A23" />
+        </svg> Positivus </a>
+       <nav class="footer-nav"><a href="#about">About us</a> <a href="#services">Services</a> <a href="#cases">Use Cases</a> <a href="#pricing">Pricing</a> <a href="#blog">Blog</a>
+       </nav>
+       <div class="footer-social"><a href="#" aria-label="LinkedIn">
+         <svg viewbox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
+         </svg></a> <a href="#" aria-label="Facebook">
+         <svg viewbox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+         </svg></a> <a href="#" aria-label="Twitter">
+         <svg viewbox="0 0 24 24"><path d="M22.46 6c-.85.38-1.78.64-2.75.76 1-.6 1.76-1.55 2.12-2.68-.93.55-1.96.95-3.06 1.17-.88-.94-2.13-1.53-3.51-1.53-2.66 0-4.81 2.16-4.81 4.81 0 .38.04.75.13 1.1-4-.2-7.58-2.11-9.96-5.02-.42.72-.66 1.56-.66 2.46 0 1.68.85 3.16 2.14 4.02-.79-.02-1.53-.24-2.18-.6v.06c0 2.35 1.67 4.31 3.88 4.76-.4.1-.83.16-1.27.16-.31 0-.62-.03-.92-.08.63 1.96 2.45 3.39 4.61 3.43-1.69 1.32-3.83 2.1-6.15 2.1-.4 0-.8-.02-1.19-.07 2.19 1.4 4.78 2.22 7.57 2.22 9.07 0 14.02-7.52 14.02-14.02 0-.21 0-.42-.01-.63.96-.69 1.79-1.56 2.45-2.55z" />
+         </svg></a>
+       </div>
+      </div>
+      <div class="footer-middle">
+       <div class="footer-contact">
+        <h3>Contact us:</h3>
+        <p>Email: info@positivus.com</p>
+        <p>Phone: 555-567-8901</p>
+        <p>Address: 1234 Main St<br>
+         Moonstone City, Stardust State 12345</p>
+       </div>
+       <div class="footer-subscribe">
+        <form class="subscribe-form" onsubmit="event.preventDefault(); return false;"><input type="email" placeholder="Email" required> <button type="submit">Subscribe to news</button>
+        </form>
+       </div>
+      </div>
+      <div class="footer-bottom">
+       <p>© 2023 Positivus. All Rights Reserved.</p><a href="#">Privacy Policy</a>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+        const defaultConfig = {
+            hero_heading: 'Navigating the digital landscape for success',
+            hero_button: 'Book a consultation',
+            cta_heading: "Let's make things happen"
+        };
+        
+        async function onConfigChange(config) {
+            const heroHeading = document.getElementById('hero-heading');
+            const heroButton = document.getElementById('hero-button');
+            const ctaHeading = document.getElementById('cta-heading');
+            
+            if (heroHeading) {
+                heroHeading.textContent = config.hero_heading || defaultConfig.hero_heading;
+            }
+            if (heroButton) {
+                heroButton.textContent = config.hero_button || defaultConfig.hero_button;
+            }
+            if (ctaHeading) {
+                ctaHeading.textContent = config.cta_heading || defaultConfig.cta_heading;
+            }
+        }
+        
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+        
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ['hero_heading', config.hero_heading || defaultConfig.hero_heading],
+                ['hero_button', config.hero_button || defaultConfig.hero_button],
+                ['cta_heading', config.cta_heading || defaultConfig.cta_heading]
+            ]);
+        }
+        
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c720041642ce89f',t:'MTc2OTk1NDY5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
